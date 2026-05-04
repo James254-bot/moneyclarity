@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="MoneyClarity — Practical financial education. Courses, eBooks, and free guides that teach you how money actually works."/>
+  <title>MoneyClarity — Financial Education That Actually Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!--
+  ╔══════════════════════════════════════════════╗
+  ║  SETUP — scroll to the CONFIG object below   ║
+  ║  1. Set mailchimpUrl (Mailchimp embed form)   ║
+  ║  2. Set stripeLinks (Stripe payment links)   ║
+  ║  3. Set guideUrls (your PDF direct links)    ║
+  ║  4. Edit blogPosts / faqItems as needed      ║
+  ╚══════════════════════════════════════════════╝
+  -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+:root{
+  --nv:#0b1929;--nv2:#132238;
+  --gd:#c8972e;--gd2:#e8c46a;--gdbg:rgba(200,151,46,.09);
+  --cr:#faf8f3;--wh:#fff;--tx:#111827;
+  --mu:#6b7280;--lt:#f3f1eb;--bd:#e5e0d4;
+  --gr:#16a34a;--re:#dc2626;--ra:12px;
+  --s1:0 2px 12px rgba(0,0,0,.07);
+  --s2:0 8px 32px rgba(0,0,0,.10);
+  --s3:0 20px 60px rgba(0,0,0,.14);
+}
+body{font-family:'Outfit',sans-serif;background:var(--cr);color:var(--tx);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wp{max-width:1180px;margin:0 auto;padding:0 24px}
+.sc{padding:88px 0}.sc-sm{padding:64px 0}
+.sc-dk{background:var(--nv)}.sc-lt{background:var(--lt)}
+.lb{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:12px}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--nv);line-height:1.15;letter-spacing:-.01em;margin-bottom:14px}
+.h2w{color:var(--wh)}
+.sb{font-size:1rem;color:var(--mu);max-width:560px;line-height:1.85}
+.sbw{color:rgba(255,255,255,.6)}
+.tc{text-align:center}.tc .sb{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:all .22s;white-space:nowrap}
+.bg{background:var(--gd);color:#fff}.bg:hover{background:#b5841e;transform:translateY(-1px);box-shadow:0 8px 20px rgba(200,151,46,.35)}
+.bn{background:var(--nv);color:#fff}.bn:hover{background:#1a3355;transform:translateY(-1px)}
+.bo{border:1.5px solid var(--nv);color:var(--nv);background:0 0}.bo:hover{background:var(--nv);color:#fff}
+.bow{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:0 0}.bow:hover{background:rgba(255,255,255,.1)}
+.blg{padding:16px 36px;font-size:1rem}.bsm{padding:9px 18px;font-size:.8rem}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(250,248,243,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);transition:box-shadow .3s}
+#nav.sc{box-shadow:0 2px 24px rgba(0,0,0,.09)}
+.ni{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 24px;max-width:1180px;margin:0 auto}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--nv);flex-shrink:0}
+.logo span{color:var(--gd)}
+.nl{display:flex;align-items:center;gap:28px;list-style:none}
+.nl a{font-size:.875rem;font-weight:500;color:var(--mu);transition:color .2s}
+.nl a:hover{color:var(--nv)}
+.nr{display:flex;align-items:center;gap:10px}
+.bur{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;border:none;background:none}
+.bur span{display:block;width:24px;height:2px;background:var(--nv);border-radius:2px;transition:all .3s}
+.bur.op span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.bur.op span:nth-child(2){opacity:0}
+.bur.op span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+#mob{display:none;position:fixed;top:66px;left:0;right:0;bottom:0;background:var(--cr);z-index:998;padding:28px 24px;overflow-y:auto;flex-direction:column;gap:4px}
+#mob.op{display:flex}
+.ma{display:block;padding:14px 0;font-size:1.15rem;font-weight:600;color:var(--nv);border-bottom:1px solid var(--bd);transition:color .2s}
+.ma:hover{color:var(--gd)}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--nv);display:flex;align-items:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.gl{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:700px;height:700px;background:radial-gradient(circle,rgba(200,151,46,.14) 0%,transparent 70%);top:-200px;right:-150px}
+.g2{width:500px;height:500px;background:radial-gradient(circle,rgba(200,151,46,.07) 0%,transparent 70%);bottom:-100px;left:-100px}
+.hc{max-width:780px;margin:0 auto;text-align:center;position:relative;z-index:2;animation:fu .8s ease both}
+.ey{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(200,151,46,.35);background:rgba(200,151,46,.08);color:var(--gd2);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:30px}
+.ey::before{content:'◆';font-size:.45rem}
+.hh{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-.02em;margin-bottom:22px}
+.hh em{color:var(--gd2);font-style:normal;display:block}
+.hs{font-size:1.05rem;color:rgba(255,255,255,.6);max-width:600px;margin:0 auto 42px;line-height:1.9}
+.ha{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.hst{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-top:42px}
+.sn{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gd2);line-height:1}
+.sl{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:4px}
+
+/* TRUST */
+#trust{background:var(--wh);border-bottom:1px solid var(--bd);padding:20px 24px}
+.ti{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+.tit{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--mu)}
+
+/* PILLARS */
+.p3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.pl{background:var(--wh);border-radius:var(--ra);padding:40px 32px;border:1px solid var(--bd);transition:box-shadow .25s,transform .25s;position:relative;overflow:hidden}
+.pl::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gd);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pl:hover{box-shadow:var(--s2);transform:translateY(-4px)}.pl:hover::after{transform:scaleX(1)}
+.pn{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,var(--gd),#8a6520);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pl h3{font-size:1.1rem;font-weight:700;color:var(--nv);margin-bottom:10px}
+.pl p{font-size:.875rem;color:var(--mu);line-height:1.8}
+
+/* COURSES */
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.cc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--ra);padding:32px;display:flex;flex-direction:column;transition:border-color .25s,background .25s;position:relative}
+.cc:hover{border-color:rgba(200,151,46,.5);background:rgba(200,151,46,.06)}
+.cc.ft{border-color:var(--gd)}
+.ftag{position:absolute;top:-1px;left:24px;background:var(--gd);color:var(--nv);font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:0 0 8px 8px}
+.clv{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:14px;margin-top:10px}
+.cc h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:10px}
+.cc p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.75;flex:1;margin-bottom:18px}
+.ci{list-style:none;margin-bottom:22px}
+.ci li{font-size:.8rem;color:rgba(255,255,255,.5);padding:4px 0;display:flex;gap:8px;align-items:center}
+.ci li::before{content:'✓';color:var(--gd);font-weight:700;flex-shrink:0}
+.cf{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.cp{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gd2)}
+.cn{font-size:.7rem;color:rgba(255,255,255,.4);display:block;margin-top:-4px}
+
+/* EBOOKS */
+.e4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.ec{border-radius:var(--ra);overflow:hidden;background:var(--wh);border:1px solid var(--bd);transition:box-shadow .25s,transform .25s}
+.ec:hover{box-shadow:var(--s3);transform:translateY(-5px)}
+.esp{height:190px;position:relative;display:flex;align-items:flex-end;padding:20px}
+.eb1{background:linear-gradient(160deg,#0b1929,#1e3d6b)}
+.eb2{background:linear-gradient(160deg,#1a0800,#4a1800)}
+.eb3{background:linear-gradient(160deg,#001508,#003d18)}
+.eb4{background:linear-gradient(160deg,#14001f,#38005c)}
+.ei{position:absolute;top:20px;right:20px;font-size:2rem;opacity:.6}
+.ett{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:#fff;line-height:1.3}
+.eb{padding:20px}
+.eb p{font-size:.8rem;color:var(--mu);line-height:1.65;margin-bottom:14px}
+.er{display:flex;align-items:center;justify-content:space-between}
+.epr{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--nv)}
+.eol{font-size:.75rem;color:var(--mu);text-decoration:line-through;margin-left:4px}
+
+/* FREE GUIDES */
+.g2g{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:52px}
+.gc{background:var(--wh);border-radius:var(--ra);padding:32px;border:1px solid var(--bd);display:flex;gap:20px;transition:box-shadow .25s}
+.gc:hover{box-shadow:var(--s2)}
+.gic{width:56px;height:56px;border-radius:12px;flex-shrink:0;background:var(--nv);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.gb{flex:1}
+.gt{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gr);background:rgba(22,163,74,.1);padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:10px}
+.gb h3{font-size:1rem;font-weight:700;color:var(--nv);margin-bottom:6px}
+.gb p{font-size:.82rem;color:var(--mu);line-height:1.7;margin-bottom:14px}
+.gdb{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--gd);cursor:pointer;border:none;background:none;font-family:'Outfit',sans-serif;padding:0;transition:gap .2s}
+.gdb:hover{gap:12px}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;z-index:9999;background:rgba(11,25,41,.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:24px}
+.ov.op{display:flex}
+.mo{background:var(--wh);border-radius:20px;padding:44px 40px;max-width:480px;width:100%;box-shadow:var(--s3);animation:si .25s ease;position:relative}
+.mx{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--mu);line-height:1;transition:color .2s;font-family:'Outfit',sans-serif}
+.mx:hover{color:var(--nv)}
+.mic{font-size:2.5rem;margin-bottom:14px}
+.mo h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--nv);margin-bottom:8px;line-height:1.3}
+.mo > div > p{font-size:.875rem;color:var(--mu);margin-bottom:22px;line-height:1.7}
+.mi{width:100%;padding:13px 16px;border-radius:8px;border:1.5px solid var(--bd);font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--tx);outline:none;transition:border-color .2s;margin-bottom:10px}
+.mi:focus{border-color:var(--gd)}
+.ms{width:100%;padding:14px;background:var(--gd);color:#fff;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s}
+.ms:hover{background:#b5841e}
+.ms:disabled{opacity:.6;cursor:not-allowed}
+.mn{font-size:.7rem;color:var(--mu);text-align:center;margin-top:9px}
+.me{font-size:.8rem;color:var(--re);background:rgba(220,38,38,.08);border-radius:6px;padding:9px 14px;margin-bottom:10px;display:none}
+.mok{display:none;text-align:center}
+.moi{font-size:3rem;margin-bottom:14px}
+.mok h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--nv);margin-bottom:8px}
+.mok p{font-size:.875rem;color:var(--mu)}
+
+/* TESTIMONIALS */
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.tcd{background:var(--wh);border-radius:var(--ra);padding:32px;border:1px solid var(--bd)}
+.str{color:var(--gd);font-size:.9rem;letter-spacing:2px;margin-bottom:14px}
+.tcd blockquote{font-size:.875rem;color:var(--tx);line-height:1.75;margin-bottom:18px;font-style:italic}
+.ta{display:flex;align-items:center;gap:12px}
+.tav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:#fff;background:var(--nv);flex-shrink:0}
+.tnm{font-size:.875rem;font-weight:700;color:var(--nv)}
+.trl{font-size:.75rem;color:var(--mu)}
+
+/* BLOG */
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.bcd{background:var(--wh);border-radius:var(--ra);border:1px solid var(--bd);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.bcd:hover{box-shadow:var(--s2);transform:translateY(-3px)}
+.bth{height:175px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+.bt1{background:linear-gradient(135deg,#0b1929,#1a3355)}
+.bt2{background:linear-gradient(135deg,#1a0800,#5c2200)}
+.bt3{background:linear-gradient(135deg,#0d1a00,#2d4400)}
+.bdt{position:absolute;bottom:12px;left:12px;background:var(--gd);color:var(--nv);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.bb{padding:22px}
+.bc{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);margin-bottom:7px}
+.bb h3{font-size:.95rem;font-weight:700;color:var(--nv);line-height:1.4;margin-bottom:7px}
+.bb p{font-size:.8rem;color:var(--mu);line-height:1.7;margin-bottom:14px}
+.br{font-size:.8rem;font-weight:700;color:var(--gd);cursor:pointer;background:none;border:none;font-family:'Outfit',sans-serif;padding:0;transition:color .2s}
+.br:hover{color:var(--nv)}
+.bmo{max-width:640px;max-height:82vh;overflow-y:auto}
+.bpc{font-size:.9rem;color:var(--tx);line-height:1.9;margin-top:14px}
+.bpc h4{font-weight:700;color:var(--nv);margin:18px 0 7px;font-size:1rem}
+.bpc p{margin-bottom:12px}
+.bpc ul{padding-left:20px;margin-bottom:12px}
+.bpc li{margin-bottom:6px}
+
+/* PRICING */
+.pr3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.pcd{background:var(--wh);border-radius:16px;padding:36px;border:1.5px solid var(--bd);display:flex;flex-direction:column;transition:box-shadow .25s}
+.pcd.ft{border-color:var(--gd);box-shadow:0 0 0 4px rgba(200,151,46,.12)}
+.pp{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);background:var(--gdbg);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:18px;align-self:flex-start}
+.pnm{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:7px}
+.ppr{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--nv);line-height:1;margin-bottom:3px}
+.ppr sup{font-size:1.2rem;vertical-align:super}
+.ppe{font-size:.77rem;color:var(--mu);margin-bottom:22px}
+.pdv{border:none;border-top:1px solid var(--bd);margin-bottom:22px}
+.pf{list-style:none;flex:1;margin-bottom:26px}
+.pf li{display:flex;gap:9px;align-items:flex-start;font-size:.875rem;color:var(--tx);padding:7px 0;border-bottom:1px solid var(--bd)}
+.pf li:last-child{border-bottom:none}
+.ck{color:var(--gr);font-weight:700;flex-shrink:0;margin-top:2px}
+.cx{color:var(--mu);flex-shrink:0;margin-top:2px}
+
+/* NEWSLETTER */
+.nlb{background:var(--nv);border-radius:20px;padding:70px 60px;text-align:center;position:relative;overflow:hidden}
+.nlb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(200,151,46,.16) 0%,transparent 60%);pointer-events:none}
+.nlf{display:flex;gap:12px;max-width:480px;margin:28px auto 0;position:relative;z-index:1}
+.nli{flex:1;padding:14px 18px;border-radius:8px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.nli::placeholder{color:rgba(255,255,255,.4)}
+.nli:focus{border-color:var(--gd)}
+.nlbt{padding:14px 26px;background:var(--gd);color:var(--nv);border:none;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;transition:background .2s;white-space:nowrap}
+.nlbt:hover{background:var(--gd2)}
+.nlok{display:none;color:var(--gd2);font-size:.9rem;font-weight:600;margin-top:14px;position:relative;z-index:1}
+
+/* FAQ */
+.fq{max-width:700px;margin:52px auto 0}
+.fi{border-bottom:1px solid var(--bd)}
+.fqb{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--nv);gap:14px;background:none;border:none;width:100%;font-family:'Outfit',sans-serif;text-align:left}
+.fic{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gd);transition:transform .25s}
+.fi.op .fic{transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:.875rem;color:var(--mu);line-height:1.8}
+.fi.op .fa{max-height:220px;padding-bottom:20px}
+
+/* FOOTER */
+footer{background:var(--nv);padding:64px 24px 32px}
+.fg{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:56px;margin-bottom:48px}
+.fbr p{font-size:.85rem;color:rgba(255,255,255,.5);margin-top:14px;max-width:240px;line-height:1.8}
+.fc h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gd);margin-bottom:16px}
+.fc ul{list-style:none}
+.fc li{margin-bottom:9px}
+.fc a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s}
+.fc a:hover{color:#fff}
+.fb{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;align-items:center;justify-content:space-between;font-size:.77rem;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:8px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--nv);color:#fff;padding:13px 22px;border-radius:100px;font-size:.875rem;font-weight:600;box-shadow:var(--s3);z-index:10000;transition:transform .35s,opacity .35s;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.sh{transform:translateX(-50%) translateY(0);opacity:1}
+#toast.ok{background:var(--gr)}
+#toast.er{background:var(--re)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.vi{opacity:1;transform:translateY(0)}
+
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes si{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+
+@media(max-width:1024px){
+  .nl,.nr .bo{display:none}
+  .bur{display:flex}
+  .c3,.e4,.pr3{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  .p3,.t3,.b3,.g2g{grid-template-columns:1fr}
+  .c3,.e4{grid-template-columns:1fr}
+  .pr3{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .hst{gap:24px}
+  .nlf{flex-direction:column}
+  .nlb{padding:44px 22px}
+  .mo{padding:32px 22px}
+  .fg{grid-template-columns:1fr;gap:24px}
+  .fb{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .ha{flex-direction:column;align-items:center}
+  .blg{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a href="#hero" class="logo">Money<span>Clarity</span></a>
+    <ul class="nl">
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#ebooks">eBooks</a></li>
+      <li><a href="#guides">Free Guides</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nr">
+      <a href="#guides" class="btn bo bsm">Free Guides</a>
+      <a href="#pricing" class="btn bg bsm">Get Started</a>
+      <button class="bur" id="bur" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mob">
+  <a href="#about" class="ma">About</a>
+  <a href="#courses" class="ma">Courses</a>
+  <a href="#ebooks" class="ma">eBooks</a>
+  <a href="#guides" class="ma">Free Guides</a>
+  <a href="#blog" class="ma">Blog &amp; Updates</a>
+  <a href="#pricing" class="ma">Pricing</a>
+  <a href="#faq" class="ma">FAQ</a>
+  <br/>
+  <a href="#pricing" class="btn bg blg" style="justify-content:center;margin-top:8px">Get Started Today →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="gl g1"></div><div class="gl g2"></div>
+  <div class="hc">
+    <div class="ey">Finance Education That Pays You Back</div>
+    <h1 class="hh">Most People Will Work 40 Years<em>and Retire With Almost Nothing.</em></h1>
+    <p class="hs">Not because they were unlucky. Because nobody taught them how money actually works. MoneyClarity fixes that — honest, practical financial education built for real people.</p>
+    <div class="ha">
+      <a href="#courses" class="btn bg blg">Start Learning Today →</a>
+      <a href="#guides" class="btn bow blg">Get Free Guides First</a>
+    </div>
+    <div class="hst">
+      <div><div class="sn">2,400+</div><div class="sl">Students Learning</div></div>
+      <div><div class="sn">18+</div><div class="sl">Courses &amp; eBooks</div></div>
+      <div><div class="sn">4.9★</div><div class="sl">Average Rating</div></div>
+      <div><div class="sn">100%</div><div class="sl">Practical. No Fluff.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="ti">
+    <div class="tit"><span>🔒</span> Secure Checkout</div>
+    <div class="tit"><span>📥</span> Instant Access</div>
+    <div class="tit"><span>🌍</span> Learn Anywhere</div>
+    <div class="tit"><span>✅</span> 30-Day Guarantee</div>
+    <div class="tit"><span>♾️</span> Lifetime Updates</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sc" id="about">
+  <div class="wp">
+    <div class="rv">
+      <span class="lb">What We Do</span>
+      <h2 class="h2">The Financial Education<br>You Were Never Given in School</h2>
+      <p class="sb">Three ways we help you build genuine financial intelligence — whether you are starting from zero, carrying debt, or finally ready to invest.</p>
+    </div>
+    <div class="p3">
+      <div class="pl rv"><div class="pn">01</div><h3>Online Courses</h3><p>Video-based, self-paced courses on personal finance, investing, budgeting, and wealth creation. Built for real outcomes — not just certificates.</p></div>
+      <div class="pl rv"><div class="pn">02</div><h3>eBooks</h3><p>In-depth, no-fluff written guides you download once and keep forever. The kind of knowledge that compounds over time — exactly like money does.</p></div>
+      <div class="pl rv"><div class="pn">03</div><h3>Free Guides</h3><p>Completely free, instantly downloadable PDFs covering the financial fundamentals every adult needs. No payment, no catch, just real value.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="sc sc-dk" id="courses">
+  <div class="wp">
+    <div class="rv tc">
+      <span class="lb">Courses</span>
+      <h2 class="h2 h2w">Stop Taking Financial Advice<br>From People Who Are Also Broke</h2>
+      <p class="sb sbw" style="margin:0 auto">Every course is built around one thing: what you actually do next with your money. Not theory — a real system you can start today.</p>
+    </div>
+    <div class="c3">
+      <div class="cc ft rv" style="margin-top:16px">
+        <div class="ftag">⭐ Bestseller</div>
+        <div class="clv">All Levels · 8 Hours · 24 Modules</div>
+        <h3>Complete Money Mastery Blueprint</h3>
+        <p>The full A–Z financial system: budget, eliminate debt, build savings, and begin investing — all in one structured course designed for people starting from scratch.</p>
+        <ul class="ci"><li>24 video lessons with workbooks</li><li>Personal budget template included</li><li>Debt payoff calculator tool</li><li>Lifetime access + future updates</li><li>Private student community</li></ul>
+        <div class="cf"><div><div class="cp">$47</div><span class="cn">one-time · instant access</span></div><a href="STRIPE_LINK_COURSE_1" class="btn bg" target="_blank">Enroll Now →</a></div>
+      </div>
+      <div class="cc rv">
+        <div class="clv">Beginner · 5 Hours · 16 Modules</div>
+        <h3>Investing 101: Build Wealth From Scratch</h3>
+        <p>Stocks, ETFs, bonds, index funds, and passive income — explained clearly for people who have never invested a single dollar before.</p>
+        <ul class="ci"><li>16 beginner-friendly video lessons</li><li>Real portfolio examples explained</li><li>Risk assessment worksheet</li><li>Lifetime access</li></ul>
+        <div class="cf"><div><div class="cp">$27</div><span class="cn">one-time · instant access</span></div><a href="STRIPE_LINK_COURSE_2" class="btn bg" target="_blank">Enroll Now →</a></div>
+      </div>
+      <div class="cc rv">
+        <div class="clv">Intermediate · 6 Hours · 20 Modules</div>
+        <h3>Income Streams: Build Beyond Your Job</h3>
+        <p>How to create, test, and grow multiple income streams — from digital products to freelancing — without quitting your day job.</p>
+        <ul class="ci"><li>20 practical video lessons</li><li>Income audit worksheet</li><li>Side income launch checklist</li><li>Lifetime access</li></ul>
+        <div class="cf"><div><div class="cp">$37</div><span class="cn">one-time · instant access</span></div><a href="STRIPE_LINK_COURSE_3" class="btn bg" target="_blank">Enroll Now →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EBOOKS -->
+<section class="sc" id="ebooks">
+  <div class="wp">
+    <div class="rv">
+      <span class="lb">eBooks</span>
+      <h2 class="h2">The Books They Never Assigned<br>You in School</h2>
+      <p class="sb">Instant download. Read on any device. Reference them for life. These are not motivational books — they are instruction manuals for your money.</p>
+    </div>
+    <div class="e4">
+      <div class="ec rv"><div class="esp eb1"><div class="ei">⛓️</div><div class="ett">The Debt-Free Formula</div></div><div class="eb"><p>A clear, proven strategy for eliminating consumer debt without sacrificing your quality of life.</p><div class="er"><span class="epr">$9 <span class="eol">$19</span></span><a href="STRIPE_LINK_EBOOK_1" class="btn bn bsm" target="_blank">Buy Now</a></div></div></div>
+      <div class="ec rv"><div class="esp eb2"><div class="ei">🧠</div><div class="ett">Money Mindset Shift</div></div><div class="eb"><p>The beliefs keeping you broke and the exact mental shifts that change your financial trajectory permanently.</p><div class="er"><span class="epr">$7 <span class="eol">$17</span></span><a href="STRIPE_LINK_EBOOK_2" class="btn bn bsm" target="_blank">Buy Now</a></div></div></div>
+      <div class="ec rv"><div class="esp eb3"><div class="ei">💰</div><div class="ett">The First $10K Saved</div></div><div class="eb"><p>A realistic, practical roadmap to saving your first $10,000 — even on an average income.</p><div class="er"><span class="epr">$7 <span class="eol">$15</span></span><a href="STRIPE_LINK_EBOOK_3" class="btn bn bsm" target="_blank">Buy Now</a></div></div></div>
+      <div class="ec rv"><div class="esp eb4"><div class="ei">📊</div><div class="ett">Smart Spending System</div></div><div class="eb"><p>Budget without feeling restricted — spend on what matters and automatically cut what does not.</p><div class="er"><span class="epr">$7 <span class="eol">$15</span></span><a href="STRIPE_LINK_EBOOK_4" class="btn bn bsm" target="_blank">Buy Now</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE GUIDES -->
+<section class="sc sc-lt" id="guides">
+  <div class="wp">
+    <div class="rv tc">
+      <span class="lb">Free Resources</span>
+      <h2 class="h2">Stop Googling Financial Advice.<br>Get the Truth — For Free.</h2>
+      <p class="sb">Enter your email, download instantly. You will also receive our free weekly financial insights — unsubscribe anytime.</p>
+    </div>
+    <div class="g2g">
+      <div class="gc rv"><div class="gic">💸</div><div class="gb"><span class="gt">Free Download</span><h3>The 50/30/20 Budget Guide</h3><p>The simplest budgeting framework ever created, with worked examples you can copy and use today.</p><button class="gdb" onclick="openGuide('The 50/30/20 Budget Guide','guide-budget','GUIDE_URL_1')">Download Free PDF →</button></div></div>
+      <div class="gc rv"><div class="gic">📈</div><div class="gb"><span class="gt">Free Download</span><h3>Understanding Your Credit Score</h3><p>What your credit score actually means, what damages it, and exactly how to improve it — in plain English.</p><button class="gdb" onclick="openGuide('Credit Score Guide','guide-credit','GUIDE_URL_2')">Download Free PDF →</button></div></div>
+      <div class="gc rv"><div class="gic">🛡️</div><div class="gb"><span class="gt">Free Download</span><h3>Emergency Fund Starter Kit</h3><p>How much you need, where to keep it, and the fastest realistic way to build it from nothing.</p><button class="gdb" onclick="openGuide('Emergency Fund Starter Kit','guide-emergency','GUIDE_URL_3')">Download Free PDF →</button></div></div>
+      <div class="gc rv"><div class="gic">🌱</div><div class="gb"><span class="gt">Free Download</span><h3>Beginner's Guide to Investing</h3><p>Stocks, ETFs, compound interest — the foundational knowledge every adult should have, no jargon.</p><button class="gdb" onclick="openGuide('Beginner Guide to Investing','guide-investing','GUIDE_URL_4')">Download Free PDF →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sc" id="testimonials">
+  <div class="wp">
+    <div class="rv tc"><span class="lb">Student Results</span><h2 class="h2">Real People. Real Financial Change.</h2></div>
+    <div class="t3">
+      <div class="tcd rv"><div class="str">★★★★★</div><blockquote>"I had been 'bad with money' my whole adult life. After the Money Mastery course I created my first real budget, paid off two credit cards in four months, and finally have an emergency fund. This is not an exaggeration."</blockquote><div class="ta"><div class="tav">AM</div><div><div class="tnm">Amara M.</div><div class="trl">Money Mastery Student</div></div></div></div>
+      <div class="tcd rv"><div class="str">★★★★★</div><blockquote>"I bought Investing 101 knowing nothing about stocks. The way MoneyClarity explains things — no jargon, no assumptions — I finally understood what I had been afraid of my whole life. I made my first investment at age 34."</blockquote><div class="ta"><div class="tav">KO</div><div><div class="tnm">Kofi O.</div><div class="trl">Investing 101 Student</div></div></div></div>
+      <div class="tcd rv"><div class="str">★★★★★</div><blockquote>"Started with the free credit score guide. Followed the steps exactly. My score went up 74 points in 5 months. Then I bought the Money Mastery course. Worth every single cent."</blockquote><div class="ta"><div class="tav">TN</div><div><div class="tnm">Temi N.</div><div class="trl">Free Guide → Course Student</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="sc sc-lt" id="blog">
+  <div class="wp">
+    <div class="rv">
+      <span class="lb">Blog &amp; Updates</span>
+      <h2 class="h2">What They Are Not Telling You About Money</h2>
+      <p class="sb">Regular posts on personal finance, wealth building, and financial news that affects your money — explained without the spin.</p>
+    </div>
+    <div class="b3" id="blog-grid"></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sc" id="pricing">
+  <div class="wp">
+    <div class="rv tc">
+      <span class="lb">Pricing</span>
+      <h2 class="h2">Simple, Honest Pricing.<br>No Recurring Fees. No Surprises.</h2>
+      <p class="sb">Pay once, access forever. Every purchase includes lifetime updates and student community access.</p>
+    </div>
+    <div class="pr3">
+      <div class="pcd rv"><div class="pnm">Starter</div><div class="ppr"><sup>$</sup>7</div><div class="ppe">per eBook · one-time payment</div><hr class="pdv"/><ul class="pf"><li><span class="ck">✓</span> Instant PDF download</li><li><span class="ck">✓</span> Lifetime access</li><li><span class="ck">✓</span> Free updates forever</li><li><span class="cx">–</span> Video course access</li><li><span class="cx">–</span> Student community</li><li><span class="cx">–</span> Workbooks &amp; templates</li></ul><a href="STRIPE_LINK_EBOOK_1" class="btn bo" style="justify-content:center" target="_blank">Browse eBooks</a></div>
+      <div class="pcd ft rv"><span class="pp">Most Popular</span><div class="pnm">Course</div><div class="ppr"><sup>$</sup>27</div><div class="ppe">per course · one-time payment</div><hr class="pdv"/><ul class="pf"><li><span class="ck">✓</span> Full video course access</li><li><span class="ck">✓</span> Workbooks &amp; templates</li><li><span class="ck">✓</span> Student community access</li><li><span class="ck">✓</span> Lifetime access</li><li><span class="ck">✓</span> All future updates</li><li><span class="cx">–</span> Bundle discount</li></ul><a href="STRIPE_LINK_COURSE_1" class="btn bg" style="justify-content:center" target="_blank">Enroll in a Course →</a></div>
+      <div class="pcd rv"><div class="pnm">Full Bundle</div><div class="ppr"><sup>$</sup>97</div><div class="ppe">everything · one-time · save $70+</div><hr class="pdv"/><ul class="pf"><li><span class="ck">✓</span> All 3 courses included</li><li><span class="ck">✓</span> All 4 eBooks included</li><li><span class="ck">✓</span> All workbooks &amp; tools</li><li><span class="ck">✓</span> Priority community access</li><li><span class="ck">✓</span> Lifetime access + updates</li><li><span class="ck">✓</span> Best value — save $70+</li></ul><a href="STRIPE_LINK_BUNDLE" class="btn bn" style="justify-content:center" target="_blank">Get the Bundle →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="sc-sm" id="newsletter">
+  <div class="wp">
+    <div class="nlb rv">
+      <span class="lb" style="position:relative;z-index:1">Free Weekly Newsletter</span>
+      <h2 class="h2 h2w" style="font-size:clamp(1.6rem,3.5vw,2.4rem);position:relative;z-index:1">Join 2,400+ People Who Actually<br>Understand Their Money</h2>
+      <p class="sbw" style="max-width:500px;margin:10px auto 0;font-size:.95rem;position:relative;z-index:1">Every week: one financial concept, one actionable move, and one money mistake to avoid. Under 5 minutes to read.</p>
+      <div class="nlf" id="nl-form">
+        <input type="email" id="nl-email" class="nli" placeholder="Your email address"/>
+        <button class="nlbt" onclick="nlSub()">Subscribe Free →</button>
+      </div>
+      <div class="nlok" id="nl-ok">✅ &nbsp;You are in! Check your inbox for a welcome message.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sc" id="faq">
+  <div class="wp">
+    <div class="rv tc"><span class="lb">FAQ</span><h2 class="h2">Honest Answers to Common Questions</h2></div>
+    <div class="fq" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div class="fbr"><a href="#hero" class="logo" style="color:#fff">Money<span>Clarity</span></a><p>Practical financial education for people who want to take real control of their money and build lasting wealth.</p></div>
+    <div class="fc"><h4>Learn</h4><ul><li><a href="#courses">All Courses</a></li><li><a href="#ebooks">eBooks</a></li><li><a href="#guides">Free Guides</a></li><li><a href="#blog">Blog</a></li></ul></div>
+    <div class="fc"><h4>Topics</h4><ul><li><a href="#">Budgeting</a></li><li><a href="#">Investing</a></li><li><a href="#">Debt Freedom</a></li><li><a href="#">Income Growth</a></li></ul></div>
+    <div class="fc"><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Twitter / X</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="fb">
+    <span>© 2026 MoneyClarity. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use · 30-Day Guarantee</span>
+  </div>
+</footer>
+
+<!-- GUIDE MODAL -->
+<div class="ov" id="guide-modal">
+  <div class="mo">
+    <button class="mx" onclick="closeOv('guide-modal')">✕</button>
+    <div id="mf">
+      <div class="mic">📥</div>
+      <h2 id="m-title">Get Your Free Guide</h2>
+      <p>Enter your email to get instant access. You will also receive our free weekly financial tips — unsubscribe anytime.</p>
+      <div class="me" id="m-err"></div>
+      <input type="email" id="m-email" class="mi" placeholder="your@email.com" onkeydown="if(event.key==='Enter')subGuide()"/>
+      <button class="ms" id="m-btn" onclick="subGuide()">Send Me the Guide →</button>
+      <p class="mn">🔒 Your email is safe. No spam, ever.</p>
+    </div>
+    <div class="mok" id="m-ok">
+      <div class="moi">🎉</div>
+      <h3>Check Your Inbox!</h3>
+      <p>Your guide is on its way. Check your spam folder if you do not see it within a few minutes.</p>
+      <br/>
+      <button class="btn bn" style="margin:0 auto;display:flex" onclick="closeOv('guide-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG MODAL -->
+<div class="ov" id="blog-modal">
+  <div class="mo bmo">
+    <button class="mx" onclick="closeOv('blog-modal')">✕</button>
+    <span class="lb" id="bm-cat"></span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--nv);line-height:1.3;margin-bottom:4px" id="bm-title"></h2>
+    <p style="font-size:.78rem;color:var(--mu);margin-bottom:4px" id="bm-date"></p>
+    <div class="bpc" id="bm-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════
+   CONFIG — EDIT THESE VALUES
+════════════════════════════════════════ */
+const C = {
+  // Mailchimp embedded form URL (change /post to /post-json at end)
+  mc: 'https://YOUR_DOMAIN.us1.list-manage.com/subscribe/post-json?u=USERID&id=LISTID&c=?',
+
+  // Guide PDF direct download links
+  guides: {
+    GUIDE_URL_1: 'https://YOUR_LINK/budget-guide.pdf',
+    GUIDE_URL_2: 'https://YOUR_LINK/credit-score-guide.pdf',
+    GUIDE_URL_3: 'https://YOUR_LINK/emergency-fund-kit.pdf',
+    GUIDE_URL_4: 'https://YOUR_LINK/investing-guide.pdf',
+  },
+
+  // Blog posts — edit or add more
+  posts: [
+    {
+      icon:'💳', bg:'bt1', cat:'Budgeting', date:'March 28, 2026',
+      title:'Why Your Budget Keeps Failing (And the Simple Fix)',
+      excerpt:'Most budgets fail not because of willpower — but because of how they are built. Here is the truth about why yours is not working.',
+      body:`<p>If you have tried budgeting and quit after a few weeks, you are not lazy. Your budget was built the wrong way.</p>
+<h4>The Real Problem</h4>
+<p>Most people budget by restriction — cutting out everything they enjoy. This approach fails over 90% of the time. When the budget feels like punishment, people abandon it.</p>
+<h4>The Fix: Budget by Intention</h4>
+<p>Instead of starting with what to cut, start with what you want your money to do. Assign every dollar a job before the month begins. This is called zero-based budgeting.</p>
+<h4>The 3 Categories That Matter</h4>
+<ul>
+<li><strong>Needs (50%):</strong> Rent, food, transport, utilities</li>
+<li><strong>Wants (30%):</strong> Entertainment, dining out, hobbies</li>
+<li><strong>Future (20%):</strong> Savings, investments, debt payoff</li>
+</ul>
+<p>The moment you give yourself permission to spend on wants — within a limit — budgeting stops feeling like punishment and starts working. Download our free 50/30/20 Budget Guide to get started today.</p>`
+    },
+    {
+      icon:'📈', bg:'bt2', cat:'Investing', date:'March 15, 2026',
+      title:'The One Investing Concept That Changes Everything',
+      excerpt:'Compound interest is not just a finance term. It is the single most powerful force available to ordinary people building wealth.',
+      body:`<p>The math behind compound interest is simple — and the results are extraordinary once you understand them.</p>
+<h4>What It Actually Means</h4>
+<p>Compound interest means you earn returns on your returns. Your investment grows, and then that growth itself starts growing. Over decades, this creates an exponential curve — not a straight line.</p>
+<h4>A Real Example</h4>
+<p>Investing $200 per month starting at age 25, at a 10% average annual return, gives you roughly $1.3 million by age 65. Starting at 35? You end up with about $452,000. A 10-year delay costs over $800,000.</p>
+<h4>The Action</h4>
+<p>You do not need to be wealthy to start investing. You need to start. Even $50 per month invested consistently from a young age will outperform a large lump sum started late. Our Investing 101 course covers exactly how to begin.</p>`
+    },
+    {
+      icon:'🧠', bg:'bt3', cat:'Mindset', date:'March 2, 2026',
+      title:'The Broke Mindset: 5 Beliefs That Keep You Poor',
+      excerpt:'Financial habits start in your head. These five beliefs are more dangerous to your wealth than any market crash.',
+      body:`<p>Your income is important. But your beliefs about money determine what you do with it.</p>
+<h4>1. "I will start saving when I earn more"</h4>
+<p>Spending almost always rises to match income. If you cannot save 10% now, you will not save it at twice the salary. Start with what you have — even $20 per week matters.</p>
+<h4>2. "Investing is for rich people"</h4>
+<p>Index funds and fractional shares have made investing accessible from as little as $10. The barrier is not money. It is knowledge — which we provide.</p>
+<h4>3. "Debt is just normal"</h4>
+<p>Consumer debt is common. It is not normal. It is the single biggest obstacle between most people and financial freedom.</p>
+<h4>4. "I am not good with numbers"</h4>
+<p>Personal finance does not require maths. It requires decisions. And good decisions come from good information.</p>
+<h4>5. "It is too late for me"</h4>
+<p>It is never too late to start. It is always more expensive to wait. The best time was 10 years ago. The second best time is today.</p>`
+    }
+  ],
+
+  // FAQ items
+  faq: [
+    {q:'Do I need any prior financial knowledge to start?', a:'None at all. Every course and eBook is designed for people starting completely from scratch. We assume nothing and explain everything clearly.'},
+    {q:'How do I access my course or eBook after purchase?', a:'Immediately after payment you receive a confirmation email with your download link or course access. Everything is instant — no waiting.'},
+    {q:'Is there a refund policy?', a:'Yes — a full 30-day money-back guarantee on all purchases. If you go through the material and do not find it valuable, email us for a full refund, no questions asked.'},
+    {q:'Do the courses expire?', a:'Never. You pay once and keep access forever, including all future updates to the course content at no extra cost.'},
+    {q:'What is the difference between a course and an eBook?', a:'Courses are video-based and more comprehensive, with workbooks, templates, and community access. eBooks are written deep-dives — focused, fast to read, and ideal for specific topics.'},
+    {q:'Are the free guides really free?', a:'Completely free. You enter your email, download the PDF instantly, and also receive our free weekly newsletter. Unsubscribe at any time — no hard feelings.'},
+    {q:'What payment methods are accepted?', a:'All major credit and debit cards are accepted through Stripe — one of the most secure payment processors in the world. Your card details are never stored on our site.'}
+  ]
+};
+
+/* ════════════════════════════════════════
+   GUIDE MODAL
+════════════════════════════════════════ */
+let activeUrl = '', activeTag = '';
+
+function openGuide(title, tag, urlKey) {
+  activeUrl = C.guides[urlKey] || '';
+  activeTag = tag;
+  document.getElementById('m-title').textContent = 'Get: ' + title;
+  document.getElementById('m-email').value = '';
+  document.getElementById('m-err').style.display = 'none';
+  document.getElementById('mf').style.display = 'block';
+  document.getElementById('m-ok').style.display = 'none';
+  const btn = document.getElementById('m-btn');
+  btn.disabled = false;
+  btn.textContent = 'Send Me the Guide →';
+  openOv('guide-modal');
+}
+
+function subGuide() {
+  const email = document.getElementById('m-email').value.trim();
+  const err   = document.getElementById('m-err');
+  const btn   = document.getElementById('m-btn');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = 'Please enter a valid email address.';
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const cbName = 'mc_' + Date.now();
+  let done = false;
+
+  function finish(ok) {
+    if (done) return; done = true;
+    delete window[cbName];
+    if (ok) {
+      dlFile(activeUrl);
+      document.getElementById('mf').style.display = 'none';
+      document.getElementById('m-ok').style.display = 'block';
+      toast('✅ Guide sent! Check your inbox.', 'ok');
+    } else {
+      // Still let them download gracefully
+      dlFile(activeUrl);
+      document.getElementById('mf').style.display = 'none';
+      document.getElementById('m-ok').style.display = 'block';
+      toast('📥 Downloading your guide!', 'ok');
+    }
+  }
+
+  window[cbName] = function() { finish(true); };
+
+  const mcUrl = C.mc.replace('&c=?','')
+    + '&EMAIL=' + encodeURIComponent(email)
+    + '&tags=' + encodeURIComponent(activeTag)
+    + '&c=' + cbName;
+
+  const s = document.createElement('script');
+  s.src = mcUrl;
+  s.onerror = () => finish(false);
+  document.body.appendChild(s);
+  setTimeout(() => { s.remove(); finish(true); }, 6000);
+}
+
+function dlFile(url) {
+  if (!url || url.includes('YOUR_LINK')) return;
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.download = '';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ════════════════════════════════════════
+   NEWSLETTER
+════════════════════════════════════════ */
+function nlSub() {
+  const email = document.getElementById('nl-email').value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    toast('⚠ Please enter a valid email.', 'er'); return;
+  }
+  const cbName = 'nl_' + Date.now();
+  let done = false;
+  function finish() {
+    if (done) return; done = true;
+    delete window[cbName];
+    document.getElementById('nl-form').style.display = 'none';
+    document.getElementById('nl-ok').style.display = 'block';
+    toast('✅ You are subscribed!', 'ok');
+  }
+  window[cbName] = finish;
+  const mcUrl = C.mc.replace('&c=?','')
+    + '&EMAIL=' + encodeURIComponent(email)
+    + '&tags=newsletter&c=' + cbName;
+  const s = document.createElement('script');
+  s.src = mcUrl; s.onerror = finish;
+  document.body.appendChild(s);
+  setTimeout(() => { s.remove(); finish(); }, 6000);
+}
+
+/* ════════════════════════════════════════
+   BLOG
+════════════════════════════════════════ */
+function renderBlog() {
+  const grid = document.getElementById('blog-grid');
+  if (!grid) return;
+  grid.innerHTML = C.posts.map((p, i) => `
+    <div class="bcd rv">
+      <div class="bth ${p.bg}"><span>${p.icon}</span><span class="bdt">${p.date}</span></div>
+      <div class="bb">
+        <div class="bc">${p.cat}</div>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+        <button class="br" onclick="openPost(${i})">Read Article →</button>
+      </div>
+    </div>`).join('');
+  observe();
+}
+
+function openPost(i) {
+  const p = C.posts[i];
+  document.getElementById('bm-cat').textContent = p.cat;
+  document.getElementById('bm-title').textContent = p.title;
+  document.getElementById('bm-date').textContent = p.date;
+  document.getElementById('bm-body').innerHTML = p.body;
+  openOv('blog-modal');
+}
+
+/* ════════════════════════════════════════
+   FAQ
+════════════════════════════════════════ */
+function renderFaq() {
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+  list.innerHTML = C.faq.map((item, i) => `
+    <div class="fi" id="fi${i}">
+      <button class="fqb" onclick="toggleFaq(${i})">
+        <span>${item.q}</span><span class="fic">+</span>
+      </button>
+      <div class="fa">${item.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById('fi' + i);
+  const wasOpen = el.classList.contains('op');
+  document.querySelectorAll('.fi.op').forEach(f => f.classList.remove('op'));
+  if (!wasOpen) el.classList.add('op');
+}
+
+/* ════════════════════════════════════════
+   MODAL HELPERS
+════════════════════════════════════════ */
+function openOv(id) {
+  document.getElementById(id).classList.add('op');
+  document.body.style.overflow = 'hidden';
+}
+function closeOv(id) {
+  document.getElementById(id).classList.remove('op');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.ov').forEach(o => {
+  o.addEventListener('click', function(e) {
+    if (e.target === this) closeOv(this.id);
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape')
+    document.querySelectorAll('.ov.op').forEach(o => closeOv(o.id));
+});
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+let tTimer;
+function toast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'sh ' + (type || '');
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => { t.className = ''; }, 3600);
+}
+
+/* ════════════════════════════════════════
+   HAMBURGER
+════════════════════════════════════════ */
+const burEl  = document.getElementById('bur');
+const mobEl  = document.getElementById('mob');
+burEl.addEventListener('click', () => {
+  burEl.classList.toggle('op');
+  mobEl.classList.toggle('op');
+  document.body.style.overflow = mobEl.classList.contains('op') ? 'hidden' : '';
+});
+document.querySelectorAll('.ma').forEach(a => {
+  a.addEventListener('click', () => {
+    burEl.classList.remove('op');
+    mobEl.classList.remove('op');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ════════════════════════════════════════
+   NAV SCROLL SHADOW
+════════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('sc', window.scrollY > 30);
+}, { passive: true });
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+function observe() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vi'), i * 75);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rv:not(.vi)').forEach(el => io.observe(el));
+}
+
+/* ════════════════════════════════════════
+   SMOOTH ANCHOR SCROLL (offsets fixed nav)
+════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+  });
+});
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderBlog();
+  renderFaq();
+  observe();
+});
+</script>
+</body>
+</html>
